@@ -1,0 +1,45 @@
+tools:
+  - name: real footage
+    what: Fragments of the client's own videos (recognised in card 2) cut out in full original quality.
+    strengths: The only fully truthful way to show the real product really working; real hands, real results.
+    limits: Only what was actually filmed; framing, light and quality are as recorded.
+
+  - name: image generation and editing (Qwen-Image 2.1)
+    what: >-
+      Creates a still frame from a description (any setting, people, light, style), or edits a reference
+      image: keeps a real product, logo or person from the client's materials and places it in a new scene.
+    strengths: >-
+      Any environment, set design, time of day and style. Editing keeps the real product's shape, label
+      and colours. Can render short written text inside the image (for example a call to action).
+    limits: >-
+      One reference kept faithfully per frame works best (product OR person). Longer or small text may
+      be misspelled — every planned text is checked by a vision model and wrong candidates are rejected.
+      Maximum side 1792 px.
+
+  - name: video from a still frame (WAN 2.2 image-to-video)
+    what: Animates a start frame into a clip; one clip lasts about 5 seconds at 16 fps.
+    strengths: >-
+      Natural motion of people, nature, light, fabric, liquid, smoke, fire, weather; slow camera moves.
+      Longer scenes are made by chaining clips (the last frame starts the next clip).
+    limits: >-
+      Precise hand manipulation of small objects, fast complex actions and readable text in motion are
+      unreliable. Long chains slowly drift in colour and detail. The product's exact details can soften
+      in strong motion.
+
+  - name: talking person (WAN speech-to-video)
+    what: A person from a chosen portrait speaks a recorded line to camera with lip sync, any length.
+    strengths: Presenters, testimonials, characters talking; the same face across scenes.
+    limits: Best in close-up or medium shot facing the camera; holding or using the product while talking is unreliable.
+
+  - name: voice (XTTS v2)
+    what: Voice-over or character speech from text.
+    strengths: >-
+      Languages: English, Polish, German, French, Spanish, Italian, Portuguese, Dutch, Czech, Russian,
+      Turkish, Hungarian, Arabic, Chinese, Japanese, Korean, Hindi. Can clone a voice from a clean sample
+      (6-30 s) supplied in the materials, or use built-in voices.
+    limits: Delivery is natural but not theatrical; shouting, whispering and singing are not reliable.
+
+  - name: editing and assembly
+    what: Cutting scenes together with the planned timing, transitions, music and voice mixing, subtitles and on-screen text, export in several aspect ratios.
+    strengths: Any number and length of scenes; different versions per language and format.
+    limits: None that should shape the story.

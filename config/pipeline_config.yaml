@@ -1,0 +1,740 @@
+paths:
+  wan_audio_output_root: "output/_wan_audio"
+  api_video_output_root: "output/_api_video"
+  reklamy_output_root: "output/_reklamy_v3"
+  film_output_root: "output/_film"
+  output_root: "output"
+
+gpu:
+  cuda_0: 0
+  cuda_1: 1
+
+ollama:
+  num_ctx: &num_ctx 32768
+
+llm:
+  base_url: "http://localhost:11434"
+  model: "gemma4:31b-it-q8_0"
+  request_timeout_s: 600
+  options:
+    num_ctx: *num_ctx
+    temperature: 0.7
+    seed: null
+    num_predict: -1
+    top_p: 0.9
+    top_k: 40
+  stage_temperature:
+    casting: 0.8
+    f1a_segmentation: 0.3
+    f1b_planning: 0.5
+    f1c_dialog: 0.8
+    f4_motion: 0.4
+    f1n_narration: 0.7
+    f2n_visual_desc: 0.5
+    f4n_split: 0.2
+
+llm_reviewer:
+  base_url: "http://localhost:11434"
+  model: "gemma3:27b-it-q8_0"
+  request_timeout_s: 300
+  options:
+    num_ctx: *num_ctx
+    temperature: 0.3
+
+llm_vlm:
+  base_url: "http://localhost:11434"
+  model: "gemma4:31b-it-q8_0"
+  request_timeout_s: 300
+  options:
+    num_ctx: *num_ctx
+    temperature: 1.0
+    top_p: 0.95
+    top_k: 64
+
+image_gen:
+  engine: "qwen21"
+  qwen21:
+    steps: 25
+    true_cfg_scale: 4.0
+  diffusion_model_path: "/sciezka/do/modeli/models/qwen_image/qwen-image-Q8_0.gguf"
+  llm_path: "/sciezka/do/modeli/models/qwen_image/Qwen2.5-VL-7B-Instruct.Q8_0.gguf"
+  vae_path: "/sciezka/do/modeli/StabilityMatrix/Data/Models/VAE/split_files/vae/qwen_image_vae.safetensors"
+  device_index: "0"
+  offload_params_to_cpu: true
+  diffusion_flash_attn: true
+  flow_shift: 3
+  steps: 20
+  cfg_scale: 2.0
+  sample_method: "euler"
+  negative_prompt: " "
+  width: 832
+  height: 480
+  hires_scale: 1.5
+  seed: 42
+
+video_gen:
+  high_noise_path: "/sciezka/do/modeli/StabilityMatrix/Data/Models/diffusion_models/wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors"
+  low_noise_path: "/sciezka/do/modeli/StabilityMatrix/Data/Models/diffusion_models/wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors"
+  vae_path: "/sciezka/do/modeli/StabilityMatrix/Data/Models/VAE/Wan2_1_VAE_bf16.safetensors"
+  umt5_path: "/sciezka/do/modeli/StabilityMatrix/Data/Models/TextEncoders/umt5_xxl_fp16.safetensors"
+
+  expert_slot_device: "cuda:0"
+  vae_device: "cuda:1"
+
+  width: 832
+  height: 480
+  fps: 16
+  steps: 25
+  guidance: 1.5
+  flow_shift: 5.0
+  boundary_ratio: 0.9
+  lean_blocks: true
+  attention_backend: "sage"
+  cache_threshold: 0.15
+  seed: 42
+
+  negative_prompt: >-
+    3d render, cgi, video game, unreal engine, octane render, blender,
+    plastic skin, waxy skin, smooth plastic texture, rendered,
+    videogame graphics, cartoon, anime, illustration, painting,
+    artificial, fake looking, overprocessed, oversharpened,
+    morphing, morphing object, warping, melting, transforming, shapeshifting,
+    growing tentacles, sprouting limbs, object deformation, shape distortion,
+    spontaneous fire, random flames, self-igniting, objects catching fire,
+    surface bubbling, surface rippling,
+    face morphing, feature drift, identity drift,
+    oversaturated, overexposed, low quality, worst quality, blurry,
+    distorted, deformed, disfigured, bad anatomy, extra limbs,
+    jpeg artifacts, text, watermark,
+    flickering, jittery motion, frame jumps, background jitter, horizon bend,
+    sci-fi effects, futuristic glow, neon outline, neon glow, holographic,
+    hologram, energy aura, glowing particles, light particles, lens flare,
+    laser, plasma effect, digital glitch, scan lines, chromatic aberration,
+    bloom effect, light trails, magic effect, supernatural glow, vfx overlay,
+    force field, energy field, portal, teleportation, time warp, electric arcs,
+    sparks, glowing runes, sci-fi hud, futuristic interface, cybernetic implants,
+    glowing eyes, floating objects, levitation, particle effects,
+    deformed hands, mutated hands, malformed hands, bad hands, distorted fingers,
+    extra fingers, fused fingers, missing fingers, too many fingers,
+    twisted fingers, long fingers, broken fingers, mangled hands,
+    exaggerated hand gestures, wild hand gestures, flailing arms,
+    erratic hand movement, waving hands, gesticulating wildly,
+    hands clipping through body, hands clipping through face,
+    modern person, contemporary person, present-day person, modern clothing,
+    modern outfit, hoodie, sweatshirt, hooded sweatshirt, backpack, rucksack,
+    sneakers, trainers, running shoes, modern shoes, t-shirt, shorts, jeans,
+    denim, modern jacket, zipper, sunglasses, wristwatch, tourist, hiker,
+    camper, anachronism, modern era, plastic clothing, synthetic fabric,
+    
+  clip_resolution: [832, 480]
+
+text_embed:
+  model_path: "/sciezka/do/modeli/StabilityMatrix/Data/Models/TextEncoders/umt5_xxl_fp16.safetensors"
+  device: "cuda:1"
+
+assembly:
+  final_resolution: [1280, 720]
+  upscale_factor: 2
+  crossfade_s: 0.5
+  fps_interpolation: false
+  upscale_model_path: "/sciezka/do/modeli/StabilityMatrix/Data/Models/ESRGAN/RealESRGAN_x4plus.safetensors"
+  upscale_device: "cuda:0"
+  seedvr2: false
+  face_restore: true
+  face_restore_model_path: "/sciezka/do/modeli/StabilityMatrix/Data/Models/GFPGAN/GFPGANv1.4.pth"
+  face_restore_device: "cuda:0"
+  face_restore_only_center: false
+  video_backend: "wan"
+  static_keyframe: false
+  static_keyframe_source: "studio"
+
+tts:
+  tone: "spokojny"
+  use_llm_tone: true
+  chunk_max_chars: 160
+  chunk_min_chars: 110
+  voices:
+    A: {name: "a young woman, warm clear voice"}
+    B: {name: "a middle-aged man, deep calm voice"}
+
+motion_prompts:
+  target_segment_s: 5.0
+  prompt_template: "person in frame says '{fragment}'"
+
+validation:
+  allowed_languages: ["pl", "en", "de", "fr"]
+dialog:
+  gender_a: female
+  gender_b: male
+
+narration:
+  image_style_presets:
+    matejko_oil:
+      label: "Jan Matejko — olej historyczny"
+      suffix: ", oil painting, Jan Matejko style, dramatic historical lighting, muted earthy palette, painterly brushstrokes, detailed period clothing and setting"
+    documentary_realistic:
+      label: "Realistyczny dokument historyczny"
+      suffix: ", realistic historical photography style, natural lighting, muted color grading, documentary composition"
+    engraving:
+      label: "Drzeworyt / dawna grafika"
+      suffix: ", black and white woodcut engraving style, fine crosshatching, high contrast, 19th century illustration"
+    watercolor:
+      label: "Akwarela historyczna"
+      suffix: ", watercolor painting, soft wet-on-wet bleeding edges, translucent washes, muted natural pigments, visible paper texture, loose painterly detail"
+    charcoal_sketch:
+      label: "Szkic węglem"
+      suffix: ", charcoal sketch drawing, rough textured strokes, deep blacks and soft smudged greys, visible paper grain, dramatic chiaroscuro, unfinished sketch quality"
+    illuminated_manuscript:
+      label: "Iluminowany rękopis / miniatura średniowieczna"
+      suffix: ", medieval illuminated manuscript illustration, flat perspective, gold leaf accents, bold outlined figures, rich jewel-toned pigments, decorative border motifs"
+    folk_tapestry:
+      label: "Tkanina / gobelin ludowy"
+      suffix: ", woven tapestry style, flat stylized figures, geometric folk ornament patterns, muted wool-dyed color palette, visible textile weave texture"
+    misty_oil_landscape:
+      label: "Mglisty pejzaż olejny (nastrojowy, mało figur)"
+      suffix: ", oil painting, atmospheric misty landscape, soft diffused light, restrained desaturated palette, distant blurred treeline, painterly fog and haze, contemplative mood"
+
+  default_image_style: "matejko_oil"
+
+  motion_effects:
+    - id: "static"
+      label: "statyczny kadr"
+    - id: "slow_zoom_in"
+      label: "powolny zoom w kadr"
+    - id: "slow_pan_left"
+      label: "powolne przesunięcie kamery w lewo"
+    - id: "slow_pan_right"
+      label: "powolne przesunięcie kamery w prawo"
+    - id: "wind_overlay"
+      label: "efekt wiatru (poruszające się elementy sceny: trawa, dym, włosy, ubranie)"
+    - id: "fire_overlay"
+      label: "efekt ognia/blasku płomieni"
+    - id: "rain_overlay"
+      label: "efekt deszczu"
+    - id: "water_ripple"
+      label: "efekt wody/odbicia/fal"
+
+  fallback_motion_effect: "static"
+
+  voice:
+    name: "a middle-aged man, deep calm voice"
+    wav: ""
+    tone: "spokojny"
+
+  target_word_count_min: 180
+  target_word_count_max: 240
+
+  min_scenes: 6
+  max_scenes: 10
+  max_words_per_scene: 30
+
+  scene_fade_s: 0.3
+  scene_black_hold_s: 0.5
+  scene_skip_black_hold: false
+
+  final_resolution: [1280, 720]
+
+reels_analysis:
+  base_url: "http://localhost:11434"
+  model: "gemma4:31b-it-q8_0"
+  request_timeout_s: 1200
+  options:
+    num_ctx: *num_ctx
+    temperature: 0.7
+    seed: null
+    num_predict: 16384
+
+reels_visuals:
+  base_url: "http://localhost:11434"
+  model: "gemma4:31b-it-q8_0"
+  request_timeout_s: 900
+  options:
+    num_ctx: *num_ctx
+    temperature: 0.8
+    seed: null
+    num_predict: 8192
+
+reels_tts:
+  language: "en"
+  cuda_device: "cuda:0"
+  chunk_max_chars: 220
+  chunk_min_chars: 150
+  voice:
+    wav: ""
+    name: "a middle-aged man, deep calm voice"
+    tone: "spokojny"
+  use_llm_tone: true
+  use_intent_tone: false
+  collapse_pauses: true
+  max_pause_s: 0.6
+  silence_threshold_db: -40.0
+reels_motion:
+  base_url: "http://localhost:11434"
+  model: "gemma4:31b-it-q8_0"
+  request_timeout_s: 600
+  keep_alive: "10m"
+  segment_max_s: 5.0
+  options:
+    num_ctx: *num_ctx
+    temperature: 0.4
+    top_p: 0.95
+    top_k: 64
+    num_predict: 4096
+
+reels_video:
+  engine: "wan"
+
+  width: 480
+  height: 832
+  tail_margin_s: 1.0
+
+reels_assembly:
+
+  final_resolution: [720, 1280]
+  upscale: true
+  seedvr2: false
+
+  scene_fade_s: 0.3
+  scene_black_hold_s: 0.4
+  scene_skip_black_hold: false
+
+  subtitles:
+    style: "single_line"
+    words_per_group: 3
+    position: "bottom"
+    y_offset_pct: 0.0
+    line_gap: 96
+    pair_lead_s: 0.35
+    fade_s: 0.25
+    build_max_groups: 3
+    font_path: ""
+    font_size: 46
+    text_color: "#FFFFFF"
+    outline_color: "#000000"
+    outline_width: 0
+    glow: false
+    glow_color: "#FFC864"
+    glow_radius: 0
+
+  intro:
+    style: "fade_single"
+    words_per_group: 3
+    position: "center"
+    y_offset_pct: 0.0
+    line_gap: 96
+    pair_lead_s: 0.35
+    fade_s: 0.25
+    build_max_groups: 3
+    rotation: 0
+    font_path: ""
+    font_size: 60
+    text_color: "#FFFFFF"
+    outline_color: "#000000"
+    outline_width: 0
+    glow: false
+    glow_color: "#FFC864"
+    glow_radius: 0
+
+  cta:
+    style: "fade_single"
+    words_per_group: 3
+    position: "center"
+    y_offset_pct: 0.0
+    line_gap: 96
+    pair_lead_s: 0.35
+    fade_s: 0.25
+    build_max_groups: 3
+    rotation: 0
+    url_bottom_pct: 0.82
+    url_font_size: 40
+    font_path: ""
+    font_size: 54
+    text_color: "#FFFFFF"
+    outline_color: "#000000"
+    outline_width: 0
+    glow: false
+    glow_color: "#FFC864"
+    glow_radius: 0
+
+reels_pool:
+  pool_root: "keyframes"
+
+wan_audio_analysis:
+  base_url: "http://localhost:11434"
+  model: "gemma4:31b-it-q8_0"
+  request_timeout_s: 1200
+  options:
+    num_ctx: *num_ctx
+    temperature: 0.7
+    seed: null
+    num_predict: 16384
+
+wan_audio_visuals:
+  base_url: "http://localhost:11434"
+  model: "gemma4:31b-it-q8_0"
+  request_timeout_s: 900
+  options:
+    num_ctx: *num_ctx
+    temperature: 0.8
+    seed: null
+    num_predict: 8192
+
+wan_audio_pool:
+  pool_root: "keyframes"
+
+wan_audio_tts:
+  language: "en"
+  cuda_device: "cuda:0"
+  chunk_max_chars: 220
+  chunk_min_chars: 150
+  voice:
+    wav: ""
+    name: "a middle-aged man, deep calm voice"
+    tone: "spokojny"
+  use_llm_tone: true
+  use_intent_tone: false
+  collapse_pauses: true
+  max_pause_s: 0.6
+  silence_threshold_db: -40.0
+
+wan_audio_motion:
+  base_url: "http://localhost:11434"
+  model: "gemma4:31b-it-q8_0"
+  request_timeout_s: 600
+  keep_alive: "10m"
+  options:
+    num_ctx: *num_ctx
+    temperature: 0.4
+    top_p: 0.95
+    top_k: 64
+    num_predict: 4096
+
+wan_audio_video:
+  comfy_url: "http://127.0.0.1:8188"
+  comfy_output_dir: "/sciezka/do/ComfyUI/output"
+  comfy_input_dir: "/sciezka/do/ComfyUI/input"
+  width: 704
+  height: 1024
+  use_lora: false
+  cfg: 3.0
+  prompt_suffix: " Restrained, understated performance with subtle natural facial expression and relaxed features; calm and composed throughout."
+  easycache_threshold: 0.025
+  easycache_start_percent: 0.2
+  easycache_end_percent: 0.6
+  clip_device: "cpu"
+  diffusion_model: "split_files/diffusion_models/wan2.2_s2v_14B_fp8_scaled.safetensors"
+  clip_model: "umt5_xxl_fp16.safetensors"
+  vae_model: "wan_2.1_vae.safetensors"
+  audio_encoder: "wav2vec2_large_english_fp16.safetensors"
+  lora_model: "split_files/loras/wan2.2_t2v_lightx2v_4steps_lora_v1.1_high_noise.safetensors"
+
+wan_audio_assembly:
+  final_resolution: [720, 1280]
+  fps: 16
+  scene_fade_s: 0.15
+  scene_black_hold_s: 0.2
+  upscale: true
+  upscale_factor: 2
+  upscale_model_path: "/sciezka/do/modeli/StabilityMatrix/Data/Models/ESRGAN/RealESRGAN_x4plus.safetensors"
+  upscale_device: "cuda:0"
+  seedvr2: false
+
+wan_audio_seedvr2:
+  comfy_url: "http://127.0.0.1:8188"
+  comfy_input_dir: "/sciezka/do/ComfyUI/input"
+  comfy_output_dir: "/sciezka/do/ComfyUI/output"
+  unet_name: "seedvr2_7b_sharp_int8_convrot.safetensors"
+  vae_name: "vae/seedvr2_ema_vae_fp16.safetensors"
+  scale_multiplier: 2.0
+  steps: 1
+  cfg: 1.0
+  sampler_name: "euler"
+  scheduler: "simple"
+  denoise: 1.0
+  color_correction_method: "none"
+  tile_size: 512
+  tile_overlap: 64
+  temporal_size: 64
+  temporal_overlap: 8
+  split_latent: true
+  split_temporal_overlap: 0
+
+api_video_analysis:
+  base_url: "http://localhost:11434"
+  model: "gemma4:31b-it-q8_0"
+  request_timeout_s: 1200
+  options:
+    num_ctx: *num_ctx
+    temperature: 0.7
+    seed: null
+    num_predict: 16384
+
+api_video_pool:
+  pool_root: "keyframes"
+
+api_video_prompt:
+  speech_lead_in: "A man speaks in a calm, mystical voice: "
+  ambient_block: " Ambient sounds in background, fire crackling and flickering, soft night atmosphere."
+  subtitle_block: " Synced subtitles at the bottom of the frame, highlighting each word as it is spoken, clean readable sans-serif text."
+  style_block: " Photographic live-action, natural film grain, stable exposure, vertical 9:16 framing."
+
+api_video_generate:
+  provider: "fal"
+  api_key: ""
+  base_url: ""
+  model: ""
+  aspect_ratio: "9:16"
+  resolution: "1080p"
+  negative_prompt: ""
+  poll_interval_s: 5
+  poll_timeout_s: 900
+
+api_video_assembly:
+  scene_gap_s: 0.0
+  crf: 18
+  preset: "medium"
+
+reklamy_vlm:
+  base_url: "http://localhost:11434"
+  request_timeout_s: 1200
+  working_language: "Polish"
+  options:
+    num_ctx: *num_ctx
+    temperature: 0.2
+    seed: null
+    num_predict: 8192
+
+reklamy_cut:
+  sample_every_s: 1.0
+  max_frames: 120
+  sheet_cols: 4
+  sheet_rows: 3
+  frame_width: 384
+  whisper:
+    model: "large-v3"
+    download_root: "/sciezka/do/modeli/models/faster-whisper"
+    device: "cuda"
+    device_index: 0
+    compute_type: "float16"
+
+reklamy_llm:
+  base_url: "http://localhost:11434"
+  request_timeout_s: 3600
+  working_language: "Polish"
+  options:
+    num_ctx: 65536
+    temperature: 0.3
+    seed: null
+    num_predict: 24576
+
+reklamy_memory:
+  enabled: true
+  embed_model: nomic-embed-text
+  embed_url: ""
+  embed_batch: 32
+  embed_timeout_s: 300
+  chunk_chars: 900
+  chunk_overlap: 150
+  top_k: 6
+  journal_last: 40
+  entry_max_chars: 600
+  max_chars: 16000
+
+reklamy_sources:
+  url_timeout_s: 30
+  url_max_chars: 20000
+
+reklamy_research:
+  searxng_url: "http://localhost:7000"
+  results_per_query: 5
+  timeout_s: 30
+
+reklamy_concepts:
+  generator_temperature: 0.8
+  critic_temperature: 0.2
+  hook_max_words: 10
+
+reklamy_scripts:
+  generator_temperature: 0.7
+  critic_temperature: 0.2
+  words_per_second: 2.4
+  i2v_max_segments: 2
+
+reklamy_cast:
+  qwen_client_dir: "/sciezka/do/modeli/models/qwen-image-2.1"
+  qwen_client_module: "ubnt_qwen_client"
+  portraits_per_run: 4
+  negative_prompt: "text, letters, words, caption, watermark, logo, signature, blurry, deformed face, extra fingers"
+  product_keep: "Keep the original colours of the product exactly as in the reference photo, with the same shape, proportions, material and markings."
+
+reklamy_audio:
+  cuda_device: "cuda:0"
+  chunk_max_chars: 220
+  chunk_min_chars: 150
+  collapse_pauses: true
+  max_pause_s: 0.6
+  silence_threshold_db: -40.0
+  tone_presets:
+    spokojny:       {temperature: 0.70, length_penalty: 1.0,  repetition_penalty: 10.0, top_k: 50, top_p: 0.85, speed: 1.00}
+    ciepły:         {temperature: 0.75, length_penalty: 1.0,  repetition_penalty: 8.0,  top_k: 60, top_p: 0.88, speed: 0.95}
+    dramatyczny:    {temperature: 0.85, length_penalty: 0.9,  repetition_penalty: 7.0,  top_k: 70, top_p: 0.90, speed: 0.88}
+    szeptany:       {temperature: 0.60, length_penalty: 1.1,  repetition_penalty: 12.0, top_k: 40, top_p: 0.80, speed: 0.82}
+    autorytatywny:  {temperature: 0.65, length_penalty: 1.0,  repetition_penalty: 11.0, top_k: 45, top_p: 0.82, speed: 1.00}
+    energiczny:     {temperature: 0.90, length_penalty: 0.85, repetition_penalty: 6.0,  top_k: 80, top_p: 0.92, speed: 1.12}
+    mocny:          {temperature: 0.72, length_penalty: 0.95, repetition_penalty: 9.0,  top_k: 55, top_p: 0.86, speed: 0.96}
+    dziki:          {temperature: 0.95, length_penalty: 0.85, repetition_penalty: 5.5,  top_k: 90, top_p: 0.95, speed: 1.10}
+    roztargniony:   {temperature: 0.92, length_penalty: 1.05, repetition_penalty: 6.5,  top_k: 85, top_p: 0.93, speed: 0.97}
+    szorstki:       {temperature: 0.78, length_penalty: 0.9,  repetition_penalty: 8.0,  top_k: 60, top_p: 0.87, speed: 0.93}
+    zakłopotany:    {temperature: 0.88, length_penalty: 1.1,  repetition_penalty: 7.0,  top_k: 75, top_p: 0.91, speed: 0.92}
+    stoicki:        {temperature: 0.62, length_penalty: 1.0,  repetition_penalty: 12.0, top_k: 40, top_p: 0.80, speed: 0.90}
+    tajemniczy:     {temperature: 0.72, length_penalty: 1.05, repetition_penalty: 10.0, top_k: 50, top_p: 0.84, speed: 0.86}
+    uroczysty:      {temperature: 0.66, length_penalty: 1.0,  repetition_penalty: 11.0, top_k: 45, top_p: 0.82, speed: 0.90}
+    radosny:        {temperature: 0.88, length_penalty: 0.9,  repetition_penalty: 7.0,  top_k: 75, top_p: 0.91, speed: 1.08}
+    entuzjastyczny: {temperature: 0.92, length_penalty: 0.85, repetition_penalty: 6.0,  top_k: 85, top_p: 0.93, speed: 1.15}
+    melancholijny:  {temperature: 0.74, length_penalty: 1.1,  repetition_penalty: 9.0,  top_k: 55, top_p: 0.85, speed: 0.85}
+    konfidencjonalny: {temperature: 0.66, length_penalty: 1.05, repetition_penalty: 11.0, top_k: 45, top_p: 0.82, speed: 0.90}
+    ironiczny:      {temperature: 0.84, length_penalty: 0.95, repetition_penalty: 7.5,  top_k: 70, top_p: 0.90, speed: 1.02}
+    pewny siebie:   {temperature: 0.70, length_penalty: 0.95, repetition_penalty: 10.0, top_k: 50, top_p: 0.85, speed: 1.03}
+  music_ext: [".mp3", ".wav", ".flac", ".ogg", ".m4a"]
+  acestep:
+    url: "http://127.0.0.1:8001"
+    autostart: true
+    dir: "/sciezka/do/ACE-Step-1.5"
+    python: "/sciezka/do/ACE-Step-1.5/.venv/bin/python"
+    start_timeout_s: 300
+    stop_after: true
+    release_timeout_s: 900
+    release_attempts: 2
+    wait_timeout_s: 1800
+    poll_interval_s: 3.0
+    guidance_scale: 2.0
+    inference_steps: 8
+    audio_format: "wav"
+    tail_s: 1.5
+
+reklamy_video:
+  i2v_width: 528
+  i2v_height: 768
+
+reklamy_montage:
+  final_resolution: [720, 1280]
+  scene_fade_s: 0.15
+  scene_black_hold_s: 0.2
+  black_transition: true
+  seedvr2: false
+  voice_volume: 1.0
+  music_volume: 0.22
+  music_fade_out_s: 1.5
+
+film_strata:
+  launcher: "/sciezka/do/launchers/strata-qwen4-q8-3090.sh"
+  base_url: "http://127.0.0.1:8080"
+  model: "qwen4-35b-a3b-ud-q8_k_xl"
+  start_timeout_s: 1200
+  log: "output/_film/strata.log"
+
+film_llm:
+  request_timeout_s: 3600
+  options:
+    num_ctx: *num_ctx
+    temperature: 0.6
+    seed: null
+    num_predict: 12288
+
+film_vlm:
+  request_timeout_s: 900
+  options:
+    num_ctx: *num_ctx
+    temperature: 0.4
+    seed: null
+    num_predict: 4096
+
+film_analysis:
+  default_target_minutes: 100
+  max_source_chars: 16000
+  min_scene_s: 15
+  max_shot_s: 10
+  min_shot_s: 2
+  max_line_words: 20
+
+tts_voxcpm:
+  python: "/sciezka/do/modeli/VoxCPM2/venv_voxcpm/bin/python"
+  model: "/sciezka/do/modeli/VoxCPM2/model"
+  device: "2"
+  cfg: 2.0
+  steps: 10
+  seed: 42
+  voice_cache: "output/_voxcpm_voices"
+  reference_max_s: 20
+  sample_text:
+    pl: "Dzień dobry, bardzo się cieszę, że możemy dziś porozmawiać. Opowiem o tym spokojnie, krok po kroku, tak żeby wszystko było jasne."
+    en: "Hello, I am really glad we can talk today. I will go through it calmly, step by step, so that everything is clear."
+    de: "Guten Tag, ich freue mich sehr, dass wir heute sprechen können. Ich erkläre alles in Ruhe, Schritt für Schritt, damit alles klar ist."
+    fr: "Bonjour, je suis vraiment heureux que nous puissions parler aujourd'hui. Je vais tout expliquer calmement, étape par étape, pour que tout soit clair."
+  tone_styles:
+    spokojny: ""
+    ciepły: "warm, gentle tone"
+    dramatyczny: "dramatic, intense, slow pace"
+    szeptany: "whispering voice"
+    autorytatywny: "firm, authoritative, confident"
+    energiczny: "energetic, lively, fast pace"
+    mocny: "strong, powerful voice"
+    dziki: "wild, excited, fast pace"
+    roztargniony: "distracted, hesitant"
+    szorstki: "rough, gruff voice"
+    zakłopotany: "embarrassed, awkward"
+    stoicki: "stoic, flat, slow pace"
+    tajemniczy: "mysterious, low voice, slow pace"
+    uroczysty: "solemn, ceremonial"
+
+film_tts:
+  sample_text:
+    pl: "Dawno temu, gdy ziemia jeszcze spała pod śniegiem, ludzie czekali na pierwszy znak wiosny. Nikt nie wiedział, kiedy nadejdzie, ale każdy czuł, że jest już blisko."
+    en: "Long ago, when the land still slept beneath the snow, people waited for the first sign of spring. Nobody knew when it would come, but everyone felt it was near."
+  lead_s: 0.3
+  tail_s: 0.5
+  max_audio_s: 9.2
+
+film_flux:
+  python: "/sciezka/do/flux2-klein/.venv/bin/python"
+  hf_home: "/sciezka/do/modeli/hf"
+  model: "black-forest-labs/FLUX.2-klein-4B"
+  device: "0"
+  steps: 4
+  guidance: 1.0
+  width: 1280
+  height: 720
+  portrait_width: 768
+  portrait_height: 1024
+  max_refs: 4
+  portrait_suffix: "Character reference portrait, waist-up, facing the camera, neutral expression, plain neutral background, soft even light, photorealistic, highly detailed face."
+  frame_suffix: "Cinematic film still, photorealistic, natural light, shallow depth of field, 35mm film look, rich detail."
+
+film_video:
+  width: 832
+  height: 480
+  segment_max_s: 5.0
+
+film_sfx:
+  python: "/sciezka/do/stable-audio-3/venv/bin/python"
+  model_dir: "/sciezka/do/modeli/stable-audio-3/medium"
+  device: "0"
+  steps: 8
+  max_s: 30
+
+film_audio:
+  music_min_s: 30
+  music_max_s: 480
+  voice_volume: 1.0
+  narrator_volume: 1.0
+  fx_volume: 0.6
+  music_volume: 0.22
+  music_fade_s: 1.5
+
+film_assembly:
+  final_width: 1920
+  final_height: 1080
+  fps: 16
+  crf: 16
+  upscale: "seedvr2"
+

@@ -1,0 +1,60 @@
+examples:
+  - language: en
+    spoken: "I poured coffee on this jacket on purpose."
+    visual: A full cup tipped straight onto a light-coloured jacket.
+    why: A concrete, slightly shocking action; the viewer has to see what happens to the jacket.
+
+  - language: pl
+    spoken: "Ten sam chleb, trzy dni później. Jeden leżał w tym pojemniku."
+    visual: Two loaves side by side — one dry and cracked, one still soft.
+    why: Before/after is visible at once; the question "which one and why" keeps people watching.
+
+  - language: en
+    spoken: "Watch the ice cube. It's been in this bottle since yesterday morning."
+    visual: A bottle is opened and a whole ice cube slides out.
+    why: One clear, checkable result that normally would not be possible.
+
+  - language: pl
+    spoken: "Pies zjadł trzy smycze w tym roku. Tej nie ruszył."
+    visual: A dog chewing hard on a lead that stays intact.
+    why: A real, familiar problem told as a tiny story with an immediate payoff.
+
+  - language: en
+    spoken: "Three spills, one tablecloth, zero stains."
+    visual: Wine, sauce and juice hit the same tablecloth one after another.
+    why: Numbers the viewer can count on screen; the promise is proven in seconds.
+
+  - language: pl
+    spoken: "Zapomniałeś kluczy? Ten zamek otworzysz telefonem."
+    visual: A person pats empty pockets, then opens the door with a phone.
+    why: Names a situation almost everyone knows and shows the answer right away.
+
+  - language: en
+    spoken: "Our kitchen scissors versus a frozen chicken bone."
+    visual: The scissors close on a frozen bone.
+    why: A direct test against something obviously hard; the outcome is the reason to stay.
+
+  - language: pl
+    spoken: "Nikt nie wierzy, że ta lampa kosztuje 80 złotych."
+    visual: A room lit beautifully by one lamp; the price appears.
+    why: Contrast between what is seen and what it costs; a concrete number, not "cheap".
+
+  - language: en
+    spoken: "This is how long my phone lasts on a festival weekend now."
+    visual: A phone battery icon at the end of a crowded weekend, still well above zero.
+    why: A specific situation of a specific audience, with the result shown, not described.
+
+  - language: pl
+    spoken: "Tak wygląda szyba po deszczu. A tak po deszczu z tym płynem."
+    visual: Split screen — one window covered with drops, the other clear.
+    why: Two images, one difference, no explanation needed.
+
+  - language: en
+    spoken: "Stop buying a new charger for every device."
+    visual: One cable plugged into a laptop, a phone and headphones in turn.
+    why: Speaks to a common annoyance in plain words and shows the fix immediately.
+
+  - language: pl
+    spoken: "Ten plecak spadł z trzeciego piętra. Laptop w środku działa."
+    visual: A backpack hits the pavement; a hand opens it and switches the laptop on.
+    why: A dramatic but specific event and a proof the viewer can see.

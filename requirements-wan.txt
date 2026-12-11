@@ -1,0 +1,20 @@
+
+
+diffusers==0.38.0
+transformers==5.11.0
+tokenizers==0.22.2
+accelerate==1.14.0
+safetensors==0.8.0
+sentencepiece==0.2.1
+einops==0.8.2
+ftfy==6.3.1
+
+triton-windows==3.7.0.post26; sys_platform == "win32"
+
+sageattention==1.0.6
+
+imageio==2.37.3
+imageio-ffmpeg==0.6.0
+av==17.1.0
+
+huggingface_hub==1.19.0

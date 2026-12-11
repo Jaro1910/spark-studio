@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spark Studio — panel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__brand">Spark Studio</div>
+
+  <div class="topbar__podcast">
+    <label for="podcast-select">Odcinek</label>
+    <select id="podcast-select">
+      <option value="">— wybierz —</option>
+    </select>
+    <button id="podcast-refresh" class="btn btn--icon" title="Odśwież listę odcinków">⟳</button>
+  </div>
+
+  <div class="topbar__mode">
+    <label for="pipeline-mode-select">Tryb</label>
+    <select id="pipeline-mode-select">
+      <option value="dialog">Dialog</option>
+      <option value="narration">Rolki (narracja)</option>
+      <option value="reels">Rolki FB</option>
+      <option value="wan_audio">Rolki Wan Audio</option>
+      <option value="api_video">API Video</option>
+      <option value="reklamy">Reklamy</option>
+      <option value="film">Film</option>
+    </select>
+  </div>
+
+  <button id="backends-open" class="btn" title="Modele lokalnie albo przez API">Modele</button>
+
+  <div class="topbar__api">
+    <label for="api-base-url">API</label>
+    <input id="api-base-url" type="text" value="http://localhost:8000" spellcheck="false">
+    <span id="api-status" class="status-dot status-dot--unknown" title="Status API"></span>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab tab--active" data-tab="f0">F0 · Ingest</button>
+  <button class="tab" data-tab="f1">F1 · Dialog</button>
+  <button class="tab" data-tab="f2">F2 · Keyframes</button>
+  <button class="tab" data-tab="f3">F3 · TTS</button>
+  <button class="tab" data-tab="f4">F4 · Motion</button>
+  <button class="tab" data-tab="f5">F5 · Embed</button>
+  <button class="tab" data-tab="f6">F6 · Wideo</button>
+  <button class="tab" data-tab="f7">F7 · Montaż</button>
+  <button class="tab" data-tab="jobs">Joby</button>
+</nav>
+
+<nav class="tabs" id="tabs-narration" style="display:none;">
+  <button class="tab" data-tab="f0">F0 · Ingest</button>
+  <button class="tab tab--active" data-tab="f1n">F1n · Narracja</button>
+  <button class="tab" data-tab="f3n">F3n · TTS</button>
+  <button class="tab" data-tab="f4n_split">F4n · Podział na pod-fragmenty</button>
+  <button class="tab" data-tab="f2n">F2n · Opisy wizualne</button>
+  <button class="tab" data-tab="f2n_kf">F2n · Keyframe'y</button>
+  <button class="tab" data-tab="f4n">F4n · Motion (VLM)</button>
+  <button class="tab" data-tab="f5n">F5n · Embed</button>
+  <button class="tab" data-tab="f6n">F6n · Wideo (WAN)</button>
+  <button class="tab" data-tab="f7n">F7n · Montaż</button>
+  <button class="tab" data-tab="jobs">Joby</button>
+</nav>
+
+<nav class="tabs" id="tabs-reels" style="display:none;">
+  <button class="tab tab--active" data-tab="r1">R1 · Analiza</button>
+  <button class="tab" data-tab="r3">R3 · Pula klatek</button>
+  <button class="tab" data-tab="r4">R4 · TTS</button>
+  <button class="tab" data-tab="r5">R5 · Motion (VLM)</button>
+  <button class="tab" data-tab="r6">R6 · Wideo (WAN)</button>
+  <button class="tab" data-tab="r7">R7 · Montaż</button>
+  <button class="tab" data-tab="jobs">Joby</button>
+</nav>
+
+
+<nav class="tabs" id="tabs-api-video" style="display:none;">
+  <button class="tab tab--active" data-tab="a1">A1 · Analiza</button>
+  <button class="tab" data-tab="a3">A3 · Pula klatek</button>
+  <button class="tab" data-tab="a6">A6 · Generacja (API)</button>
+  <button class="tab" data-tab="a7">A7 · Sklejenie</button>
+  <button class="tab" data-tab="jobs">Joby</button>
+</nav>
+
+<nav class="tabs" id="tabs-wan-audio" style="display:none;">
+  <button class="tab tab--active" data-tab="w1">W1 · Analiza</button>
+  <button class="tab" data-tab="w3">W3 · Keyframes</button>
+  <button class="tab" data-tab="w4">W4 · TTS</button>
+  <button class="tab" data-tab="w6">W6 · Wideo (S2V)</button>
+  <button class="tab" data-tab="w7">W7 · Montaż</button>
+  <button class="tab" data-tab="jobs">Joby</button>
+</nav>
+
+<nav class="tabs" id="tabs-reklamy" style="display:none;">
+  <button class="tab tab--active" data-tab="k1">1 · Materiały</button>
+  <button class="tab" data-tab="k2">2 · Cięcie wideo</button>
+  <button class="tab" data-tab="k3">3 · Zrozumienie</button>
+  <button class="tab" data-tab="k4">4 · Koncepcje</button>
+  <button class="tab" data-tab="k5">5 · Scenariusz</button>
+  <button class="tab" data-tab="k6">6 · Obsada</button>
+  <button class="tab" data-tab="k7">7 · Audio</button>
+  <button class="tab" data-tab="k8">8 · Klatki</button>
+  <button class="tab" data-tab="k9">9 · Wideo</button>
+  <button class="tab" data-tab="k10">10 · Montaż</button>
+  <button class="tab" data-tab="jobs">Joby</button>
+</nav>
+<nav class="tabs" id="tabs-film" style="display:none;">
+  <button class="tab tab--active" data-tab="m0">0 · Scenariusz</button>
+  <button class="tab" data-tab="m1">1 · Analiza</button>
+  <button class="tab" data-tab="m2">2 · Ujęcia</button>
+  <button class="tab" data-tab="m3">3 · Postacie</button>
+  <button class="tab" data-tab="m4">4 · Głosy</button>
+  <button class="tab" data-tab="m5">5 · Klatki</button>
+  <button class="tab" data-tab="m7">6–7 · Wideo</button>
+  <button class="tab" data-tab="m8">8 · Muzyka i FX</button>
+  <button class="tab" data-tab="m9">9 · Montaż</button>
+  <button class="tab" data-tab="jobs">Joby</button>
+</nav>
+<div id="reklamy-memory" style="display:none;"></div>
+
+<main id="panels">
+  <section class="panel panel--active" id="panel-f0"></section>
+  <section class="panel" id="panel-f1"></section>
+  <section class="panel" id="panel-f2"></section>
+  <section class="panel" id="panel-f3"></section>
+  <section class="panel" id="panel-f4"></section>
+  <section class="panel" id="panel-f5"></section>
+  <section class="panel" id="panel-f6"></section>
+  <section class="panel" id="panel-f7"></section>
+  <section class="panel" id="panel-f1n"></section>
+  <section class="panel" id="panel-f3n"></section>
+  <section class="panel" id="panel-f4n_split"></section>
+  <section class="panel" id="panel-f2n"></section>
+  <section class="panel" id="panel-f2n_kf"></section>
+  <section class="panel" id="panel-f4n"></section>
+  <section class="panel" id="panel-f5n"></section>
+  <section class="panel" id="panel-f6n"></section>
+  <section class="panel" id="panel-f7n"></section>
+  <section class="panel" id="panel-r1"></section>
+  <section class="panel" id="panel-r3"></section>
+  <section class="panel" id="panel-r4"></section>
+  <section class="panel" id="panel-r5"></section>
+  <section class="panel" id="panel-r6"></section>
+  <section class="panel" id="panel-r7"></section>
+  <section class="panel" id="panel-w1"></section>
+  <section class="panel" id="panel-w3"></section>
+  <section class="panel" id="panel-w4"></section>
+  <section class="panel" id="panel-w6"></section>
+  <section class="panel" id="panel-w7"></section>
+  <section class="panel" id="panel-a1"></section>
+  <section class="panel" id="panel-a3"></section>
+  <section class="panel" id="panel-a6"></section>
+  <section class="panel" id="panel-a7"></section>
+  <section class="panel" id="panel-k1"></section>
+  <section class="panel" id="panel-k2"></section>
+  <section class="panel" id="panel-k3"></section>
+  <section class="panel" id="panel-k4"></section>
+  <section class="panel" id="panel-k5"></section>
+  <section class="panel" id="panel-k6"></section>
+  <section class="panel" id="panel-k7"></section>
+  <section class="panel" id="panel-k8"></section>
+  <section class="panel" id="panel-k9"></section>
+  <section class="panel" id="panel-k10"></section>
+  <section class="panel" id="panel-m0"></section>
+  <section class="panel" id="panel-m1"></section>
+  <section class="panel" id="panel-m2"></section>
+  <section class="panel" id="panel-m3"></section>
+  <section class="panel" id="panel-m4"></section>
+  <section class="panel" id="panel-m5"></section>
+  <section class="panel" id="panel-m7"></section>
+  <section class="panel" id="panel-m8"></section>
+  <section class="panel" id="panel-m9"></section>
+  <section class="panel" id="panel-jobs"></section>
+</main>
+
+<div id="toast-root" class="toast-root"></div>
+
+<script src="api.js"></script>
+<script src="components.js"></script>
+<script src="panel_f0.js"></script>
+<script src="panel_f1.js"></script>
+<script src="panel_f2.js"></script>
+<script src="panel_f3.js"></script>
+<script src="panel_f4.js"></script>
+<script src="panel_f5.js"></script>
+<script src="panel_f6.js"></script>
+<script src="panel_f7.js"></script>
+<script src="panel_f1n.js"></script>
+<script src="panel_f3n.js"></script>
+<script src="panel_f4n_split.js"></script>
+<script src="panel_f2n.js"></script>
+<script src="panel_f2n_kf.js"></script>
+<script src="panel_f4n.js"></script>
+<script src="panel_f5n.js"></script>
+<script src="panel_f6n.js"></script>
+<script src="panel_f7n.js"></script>
+<script src="reels_runall.js"></script>
+<script src="reels_clear.js"></script>
+<script src="wan_audio_runall.js"></script>
+<script src="wan_audio_clear.js"></script>
+<script src="api_video_runall.js"></script>
+<script src="panel_r1.js"></script>
+<script src="panel_r3.js"></script>
+<script src="panel_r4.js"></script>
+<script src="panel_r5.js"></script>
+<script src="panel_r6.js"></script>
+<script src="panel_r7.js"></script>
+<script src="panel_w1.js"></script>
+<script src="panel_w3.js"></script>
+<script src="panel_w4.js"></script>
+<script src="panel_w6.js"></script>
+<script src="panel_w7.js"></script>
+<script src="panel_a1.js"></script>
+<script src="panel_a3.js"></script>
+<script src="panel_a6.js"></script>
+<script src="panel_a7.js"></script>
+<script src="reklamy_common.js"></script>
+<script src="panel_k1.js"></script>
+<script src="panel_k2.js"></script>
+<script src="panel_k3.js"></script>
+<script src="panel_k4.js"></script>
+<script src="panel_k5.js"></script>
+<script src="panel_k6.js"></script>
+<script src="panel_k7.js"></script>
+<script src="panel_k8.js"></script>
+<script src="panel_k9.js"></script>
+<script src="panel_k10.js"></script>
+<script src="reklamy_memory.js"></script>
+<script src="backends.js"></script>
+<script src="film_common.js"></script>
+<script src="panel_m0.js"></script>
+<script src="panel_m1.js"></script>
+<script src="panel_m2.js"></script>
+<script src="panel_m3.js"></script>
+<script src="panel_m4.js"></script>
+<script src="panel_m5.js"></script>
+<script src="panel_m7.js"></script>
+<script src="panel_m8.js"></script>
+<script src="panel_m9.js"></script>
+<script src="panel_jobs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

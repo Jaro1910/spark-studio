@@ -1,0 +1,19 @@
+# środowiska i pliki tymczasowe
+venv/
+venv-wan/
+__pycache__/
+*.pyc
+.cache/
+
+# wyniki pracy i ustawienia użytkownika (klucze API leżą w output/_backends.json)
+output/
+_backends.json
+.env
+
+# własne materiały: próbki głosu, pula klatek, zdjęcia
+src/voices/*
+!src/voices/README.txt
+keyframes/*/
+keyframes/*.png
+keyframes/*.jpg
+keyframes/*.jpeg

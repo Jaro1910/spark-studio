@@ -1,0 +1,168 @@
+formulas:
+  - id: nobody_tells
+    name: "Nikt ci o tym nie powie"
+    category: curiosity
+    pattern: "Insider secret: suggest there is something important people are never told, then pay it off with a real fact."
+    needs: ""
+    enabled: true
+    examples:
+      en: ["Nobody tells you this.", "Nobody warns you about this."]
+      pl: ["Nikt ci tego nie powie.", "O tym nikt nie mówi."]
+
+  - id: bet_you_didnt_know
+    name: "Założę się, że nie wiedziałeś"
+    category: curiosity
+    pattern: "Playful bet that the viewer does not know a surprising, concrete fact (ideally a number)."
+    needs: "number"
+    enabled: true
+    examples:
+      en: ["Bet you didn't know this.", "I bet you've never seen this."]
+      pl: ["Założę się, że nie wiedziałeś.", "Tego na pewno nie wiesz."]
+
+  - id: think_you_know
+    name: "Myślisz, że wiesz…?"
+    category: challenge
+    pattern: "Challenge the viewer's competence or confidence with a direct question about a skill."
+    needs: ""
+    enabled: true
+    examples:
+      en: ["Think you're doing it right?", "You think you know this?"]
+      pl: ["Myślisz, że robisz to dobrze?", "Myślisz, że to znasz?"]
+
+  - id: not_everyone_knows
+    name: "Nie każdy wie, że…"
+    category: curiosity
+    pattern: "Frame the fact as knowledge only some people have; the viewer wants to be in that group."
+    needs: ""
+    enabled: true
+    examples:
+      en: ["Not everyone knows this trick.", "Most people never learn this."]
+      pl: ["Nie każdy zna ten trik.", "Mało kto to wie."]
+
+  - id: stop_doing
+    name: "Przestań robić X"
+    category: mistake
+    pattern: "Command to stop a common, wasteful habit the product replaces."
+    needs: "usage"
+    enabled: true
+    examples:
+      en: ["Stop wasting money on this.", "Stop doing it the hard way."]
+      pl: ["Przestań marnować na to pieniądze.", "Przestań robić to na siłę."]
+
+  - id: biggest_mistake
+    name: "Największy błąd przy…"
+    category: mistake
+    pattern: "Name the most common mistake in a situation the audience knows; imply the fix follows."
+    needs: ""
+    enabled: true
+    examples:
+      en: ["Everyone makes this mistake.", "The biggest mistake? This."]
+      pl: ["Każdy popełnia ten błąd.", "Największy błąd? Ten."]
+
+  - id: pov
+    name: "POV: sytuacja"
+    category: pov
+    pattern: "First-person scenario the audience instantly recognises, written as 'POV: ...'."
+    needs: ""
+    enabled: true
+    examples:
+      en: ["POV: nothing works when needed.", "POV: it fails again."]
+      pl: ["POV: znowu nie działa.", "POV: zawodzi w najgorszym momencie."]
+
+  - id: what_if
+    name: "Co jeśli…?"
+    category: problem
+    pattern: "Hypothetical worst-case question that makes the need feel real right now."
+    needs: ""
+    enabled: true
+    examples:
+      en: ["What if it fails tonight?", "What if you're not ready?"]
+      pl: ["A jeśli dziś zawiedzie?", "A co, jeśli nie zdążysz?"]
+
+  - id: pain_question
+    name: "Pytanie o bolączkę"
+    category: problem
+    pattern: "Short, specific question naming the exact frustration (not 'Are you tired of...')."
+    needs: ""
+    enabled: true
+    examples:
+      en: ["Tried everything, still nothing?", "Again? Seriously?"]
+      pl: ["Znowu nic nie działa?", "Próbowałeś wszystkiego?"]
+
+  - id: number_first
+    name: "Liczba na start"
+    category: proof
+    pattern: "Open with the strongest concrete number from the confirmed facts, no preamble."
+    needs: "number"
+    enabled: true
+    examples:
+      en: ["Three steps. That's it.", "Ten seconds. Done."]
+      pl: ["Trzy kroki. Tyle.", "Dziesięć sekund. Gotowe."]
+
+  - id: watch_this
+    name: "Patrz, co się stanie"
+    category: demo
+    pattern: "Invite the viewer to watch a live demonstration; the next shot must show it."
+    needs: "usage"
+    enabled: true
+    examples:
+      en: ["Watch what happens next.", "Watch this closely."]
+      pl: ["Patrz, co się stanie.", "Zobacz to."]
+
+  - id: call_out
+    name: "Jeśli jesteś X — to dla ciebie"
+    category: callout
+    pattern: "Call out a specific audience so they self-identify ('If you ... , this is for you')."
+    needs: ""
+    enabled: true
+    examples:
+      en: ["Busy parents, this is for you.", "If you cook daily, watch."]
+      pl: ["Zabiegani rodzice? To dla was.", "Gotujesz codziennie? Patrz."]
+
+  - id: myth
+    name: "Mit vs fakt"
+    category: contrarian
+    pattern: "State a common belief and flip it with a confirmed fact. Only when a fact directly contradicts the belief."
+    needs: "proof"
+    enabled: true
+    examples:
+      en: ["They said it's impossible.", "'That can't work.' Watch."]
+      pl: ["Mówili, że się nie da.", "„To nie zadziała”. Patrz."]
+
+  - id: one_thing
+    name: "Jedna rzecz, która…"
+    category: curiosity
+    pattern: "Tease a single item that solves a big problem; the product is revealed right after."
+    needs: ""
+    enabled: true
+    examples:
+      en: ["One thing changes everything here.", "The one thing I always keep."]
+      pl: ["Jedna rzecz zmienia wszystko.", "Zawsze to mam pod ręką."]
+
+  - id: dont_go_without
+    name: "Nie wychodź bez tego"
+    category: urgency
+    pattern: "Direct, urgent advice not to go into a situation without the product. No fear-mongering or safety guarantees."
+    needs: "usage"
+    enabled: true
+    examples:
+      en: ["Don't leave home without this.", "Don't start without this."]
+      pl: ["Nie wychodź bez tego.", "Nie zaczynaj bez tego."]
+
+  - id: test_it
+    name: "Test: czy da radę?"
+    category: demo
+    pattern: "Announce a tough test with an open outcome; the demo shot answers it."
+    needs: "usage"
+    enabled: true
+    examples:
+      en: ["Will it pass this test?", "Let's test it. Hard."]
+      pl: ["Przejdzie ten test?", "Testujemy. Na ostro."]
+
+generic_openers:
+  en: ["introducing", "meet the", "are you tired of", "say goodbye to", "look no further",
+       "tired of", "have you ever", "the ultimate", "game changer", "revolutionary",
+       "discover the", "welcome to"]
+  pl: ["przedstawiamy", "poznaj", "masz dość", "czy masz dość", "powiedz żegnaj",
+       "nie szukaj dalej", "odkryj", "rewolucyjny", "rewolucyjna", "witaj w",
+       "czy kiedykolwiek"]
